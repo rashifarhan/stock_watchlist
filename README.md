@@ -1,16 +1,23 @@
-# stock_watchlist
+# Stock Watchlist
 
-A new Flutter project.
+A Flutter app for searching a stock symbol, seeing its latest intraday price, and saving it to a watchlist that is kept on the device.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- **Search:** enter a company symbol to get its latest intraday price from the Alpha Vantage API.
+- **Watchlist:** add stocks to a saved list and remove them. The list is stored locally with Hive, so it is still there after a restart.
+- **Two tabs:** Search and Watchlist, using a bottom navigation bar.
 
-A few resources to get you started if this is your first Flutter project:
+## How it is built
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- Feature-first structure (`stock_listing`, `stock_saving`), each split into `data` and `presentation` layers
+- **BLoC** for the search state, **Dio** for networking, with a shared `ApiResult` wrapper and a repository layer
+- **Freezed** and **json_serializable** for models, **get_it** for dependency injection
+- **Hive** for local storage, **flutter_screenutil** for responsive sizing
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Run it
+
+```bash
+flutter pub get
+flutter run
+```
